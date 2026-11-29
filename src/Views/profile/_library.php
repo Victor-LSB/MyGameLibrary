@@ -69,7 +69,7 @@
                     <?php endif; ?>
 
                     <?php if (!empty($game['platinum_at'])): ?>
-                        <div class="status-tag status-tag--plat absolute top-2 left-2">Platinado</div>
+                        <div class="status-tag status-tag--plat absolute top-2 left-2" title="Platinado"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v2h2a1 1 0 0 1 1 1v1a5 5 0 0 1-4.53 4.98A6.02 6.02 0 0 1 13 15.9V18h2a1 1 0 1 1 0 2H9a1 1 0 1 1 0-2h2v-2.1a6.02 6.02 0 0 1-3.47-3.92A5 5 0 0 1 3 7V6a1 1 0 0 1 1-1h2V3Zm-2 4v0a3 3 0 0 0 2.4 2.94A9 9 0 0 1 6 7V6H4v1Zm14 0V6h-2v1a9 9 0 0 1-.4 2.94A3 3 0 0 0 18 7Z"/></svg><span class="status-tag__text">Platinado</span></div>
                     <?php else: ?>
                         <div class="absolute top-2 left-2 bg-zinc-900/90 backdrop-blur-sm text-white text-[10px] font-black uppercase tracking-wider px-2 py-1 border border-zinc-700 rounded-sm">
                             <?php echo htmlspecialchars($game['status'] ?? ''); ?>

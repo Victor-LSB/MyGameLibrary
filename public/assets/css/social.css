@@ -1172,9 +1172,12 @@ html.fmodal-open {
 .feed-new:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
 .feed-new.is-loading { opacity: 0.6; cursor: progress; }
 
-/* Jogo platinado no perfil: a etiqueta de status vira "Platinado" */
+/* Jogo platinado no perfil: troféu no lugar do status; ao passar o mouse, desliza e mostra "Platinado" */
 .status-tag--plat {
-  padding: 0.25rem 0.5rem 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  height: 1.625rem;
+  padding: 0 0.375rem 3px;
   border-radius: 2px;
   background: #fbbf24;
   color: #18181b;
@@ -1182,5 +1185,27 @@ html.fmodal-open {
   font-weight: 900;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
   box-shadow: inset 0 -3px 0 #b45309;
+}
+.status-tag--plat svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+.status-tag__text {
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.25s ease, margin-left 0.25s ease, opacity 0.2s ease;
+}
+.status-tag--plat:hover .status-tag__text,
+a:focus-visible .status-tag--plat .status-tag__text {
+  max-width: 6rem;
+  margin-left: 0.375rem;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-tag__text { transition: none; }
 }
