@@ -1132,33 +1132,42 @@ html.fmodal-open {
   color: #a1a1aa;
 }
 
-/* Aviso de atividades novas no feed (feed-live.js) */
+/* Aviso de atividades novas no feed (feed-live.js): linha roxa com o aviso no meio */
 .feed-new {
   position: sticky;
   top: 0.75rem;
   z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   width: 100%;
-  margin: 0.75rem 0 1rem;
-  padding: 0.7rem 1rem;
-  border: 2px solid #7c3aed;
-  border-radius: 2px;
-  background: #7c3aed;
-  color: #fff;
+  margin: 0.75rem 0 0.5rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: var(--s-bg);
+  color: #a78bfa;
   font-family: inherit;
-  font-size: 0.8125rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.8);
-  transition: background-color 0.15s, border-color 0.15s;
 }
 .feed-new[hidden] { display: none; }
-.feed-new:hover { background: #6d28d9; border-color: #6d28d9; }
+.feed-new::before,
+.feed-new::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #7c3aed;
+}
+.feed-new__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.feed-new svg { width: 0.8rem; height: 0.8rem; }
+.feed-new:hover { color: #fff; }
 .feed-new:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
-.feed-new svg { width: 0.9rem; height: 0.9rem; }
-.feed-new.is-loading { opacity: 0.7; cursor: progress; }
+.feed-new.is-loading { opacity: 0.6; cursor: progress; }

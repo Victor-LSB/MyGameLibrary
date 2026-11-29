@@ -21,14 +21,14 @@
     }
 
     async function fetchLatest() {
-        const response = await fetch('index.php?action=feed_latest', {
+        const response = await fetch('index.php?action=feed_latest&since=' + encodeURIComponent(known), {
             cache: 'no-store',
             credentials: 'same-origin',
             headers: { 'Accept': 'application/json' },
         });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
-        return data.success ? (parseInt(data.latest, 10) || 0) : null;
+        return data.success ? { latest: parseInt(data.latest, 10) || 0, count: parseInt(data.count, 10) || 0 } : null;
     }
 
     async function refreshFeed() {
@@ -72,12 +72,18 @@
     async function check(autoApply) {
         if (busy || document.visibilityState !== 'visible') return;
         try {
-            const latest = await fetchLatest();
-            if (latest === null || latest <= known) return;
+            const info = await fetchLatest();
+            if (info === null || info.latest <= known) return;
             if (autoApply) {
                 refreshFeed();
             } else {
                 const btn = button();
+                const text = document.getElementById('feedNewText');
+                if (text) {
+                    text.textContent = info.count === 1 ? '1 nova atividade'
+                        : info.count > 1 ? info.count + ' novas atividades'
+                        : 'Novas atividades';
+                }
                 if (btn) btn.hidden = false;
             }
         } catch (error) {

@@ -99,6 +99,19 @@ class Activity {
     }
 
     /**
+     * Quantas atividades do feed de $userId chegaram depois de $sinceId.
+     */
+    public function countFeedSince($userId, $sinceId): int {
+        $stmt = $this->conn->prepare("
+            SELECT COUNT(*) FROM user_activity ua
+            WHERE ua.id > ?
+              AND (ua.user_id = ? OR ua.user_id IN (SELECT following_id FROM user_follows WHERE follower_id = ?))
+        ");
+        $stmt->execute([(int) $sinceId, $userId, $userId]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
      * Agrupa atividades repetidas para o feed não virar uma fileira de cards iguais:
      * mesmo usuário + mesmo tipo (e mesmo status) + mesmo dia viram um único item com vários jogos.
      * Análises nunca são agrupadas. A ordem segue a do item mais recente de cada grupo.

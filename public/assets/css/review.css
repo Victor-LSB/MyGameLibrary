@@ -387,3 +387,10 @@
     padding: 0 3px;
   }
 }
+
+/* Selecionado "afundado": cor cheia + faixa mais escura na base (status e nota) */
+.rv-block--status .status-btn.is-active[data-status-btn="Quero jogar"] { box-shadow: inset 0 -4px 0 #86198f; }
+.rv-block--status .status-btn.is-active[data-status-btn="Jogando"] { box-shadow: inset 0 -4px 0 #1e3a8a; }
+.rv-block--status .status-btn.is-active[data-status-btn="Zerado"] { box-shadow: inset 0 -4px 0 #065f46; }
+.rv-block--status .status-btn.is-active[data-status-btn="Dropado"] { box-shadow: inset 0 -4px 0 #92400e; }
+.rv-block--rating input:checked + div { box-shadow: inset 0 -4px 0 #b45309; }

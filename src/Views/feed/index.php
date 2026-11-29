@@ -67,8 +67,10 @@
                 </div>
 
                 <button type="button" id="feedNewBtn" class="feed-new" hidden>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="square" d="M12 19V5M5 12l7-7 7 7"/></svg>
-                    Novas atividades
+                    <span class="feed-new__label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="square" d="M12 19V5M5 12l7-7 7 7"/></svg>
+                        <span id="feedNewText">Novas atividades</span>
+                    </span>
                 </button>
 
                 <?php if (!empty($feedGroups)): ?>

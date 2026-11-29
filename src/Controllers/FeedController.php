@@ -82,7 +82,11 @@ class FeedController {
         // Libera a sessão logo: a consulta é só leitura e não deve travar outras abas
         session_write_close();
 
-        echo json_encode(['success' => true, 'latest' => $this->activityModel->getLatestFeedId($userId)]);
+        $latest = $this->activityModel->getLatestFeedId($userId);
+        $since = (int) ($_GET['since'] ?? 0);
+        $count = ($since > 0 && $latest > $since) ? $this->activityModel->countFeedSince($userId, $since) : 0;
+
+        echo json_encode(['success' => true, 'latest' => $latest, 'count' => $count]);
     }
 
     public function toggleLike() {
