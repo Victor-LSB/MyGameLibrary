@@ -360,13 +360,15 @@
   }
 }
 
-/* Status com "Quero jogar": cada botão do tamanho do seu texto */
+/* Status com "Quero jogar": quatro botões do mesmo tamanho */
 .rv-block--status .seg {
-  width: 420px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 440px;
 }
 
 .rv-block--status .seg > form {
-  flex: 1 1 auto;
+  flex: none;
 }
 
 .status-btn.is-active[data-status-btn="Quero jogar"] {
@@ -377,5 +379,11 @@
 @media (max-width: 640px) {
   .rv-block--status .seg {
     width: 100%;
+  }
+
+  .rv-block--status .seg > form > button {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    padding: 0 3px;
   }
 }
