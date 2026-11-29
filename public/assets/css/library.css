@@ -1,6 +1,81 @@
 /* Biblioteca (games/index.php) */
 
-/* Troféu de platina marcado: mesma base escura "afundada" dos botões selecionados */
-.platinum-btn[data-platinum="1"] {
-  box-shadow: inset 0 -3px 0 #b45309;
+/* Botão da platina no card.
+   - Zerado, sem platina: troféu vazado em cinza.
+   - Platinado: troféu cheio amarelo com a base escura "afundada".
+   - Mouse em cima (ou foco pelo teclado): fica amarelo e desliza mostrando "Platinar" / "Platinado".
+   - Não zerado: apagado e bloqueado. */
+.plat-toggle {
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  height: 1.75rem;
+  padding: 0 0.4375rem;
+  border: 1px solid #3f3f46;
+  border-radius: 2px;
+  background: #18181b;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
+.plat-toggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+  pointer-events: none;
+}
+.plat-toggle .plat-fill { display: none; }
+.plat-text {
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-width 0.25s ease, margin-left 0.25s ease, opacity 0.2s ease;
+}
+
+.plat-toggle[data-platinum="1"],
+.plat-toggle:not(:disabled):hover,
+.plat-toggle:not(:disabled):focus-visible {
+  background: #fbbf24;
+  border-color: #fbbf24;
+  color: #18181b;
+  box-shadow: inset 0 -3px 0 #b45309;
+  padding-bottom: 3px;
+}
+.plat-toggle[data-platinum="1"] .plat-line,
+.plat-toggle:not(:disabled):hover .plat-line,
+.plat-toggle:not(:disabled):focus-visible .plat-line { display: none; }
+.plat-toggle[data-platinum="1"] .plat-fill,
+.plat-toggle:not(:disabled):hover .plat-fill,
+.plat-toggle:not(:disabled):focus-visible .plat-fill { display: block; }
+
+.plat-toggle:not(:disabled):hover .plat-text,
+.plat-toggle:not(:disabled):focus-visible .plat-text {
+  max-width: 6rem;
+  margin-left: 0.375rem;
+  opacity: 1;
+}
+.plat-toggle:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+
+.plat-toggle:disabled {
+  background: rgba(24, 24, 27, 0.6);
+  border-color: #27272a;
+  color: #3f3f46;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plat-text { transition: none; }
+}
+
+/* Status selecionado nos cards: cor cheia + base mais escura "afundada", igual à tela de análise */
+.gameItem .status-btn.is-active[data-status-btn="Jogando"] { box-shadow: inset 0 -3px 0 #1e3a8a; }
+.gameItem .status-btn.is-active[data-status-btn="Zerado"] { box-shadow: inset 0 -3px 0 #065f46; }
+.gameItem .status-btn.is-active[data-status-btn="Dropado"] { box-shadow: inset 0 -3px 0 #92400e; }
