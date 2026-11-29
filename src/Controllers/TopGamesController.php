@@ -55,6 +55,7 @@ class TopGamesController {
                     'id'    => (int) $g['id'],
                     'title' => $g['title'],
                     'cover' => $this->gameModel->normalizeCover($g['cover_image'] ?? null),
+                    'platinum' => !empty($g['platinum_at']),
                 ];
             }, $games),
         ]);
