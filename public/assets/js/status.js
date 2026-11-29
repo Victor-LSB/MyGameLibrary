@@ -1,7 +1,3 @@
-const formStatus = document.querySelectorAll('.formStatus');
-const ratingForm = document.querySelectorAll('.ratingForm');
-const searchInput = document.getElementById('searchInput');
-const filterStatus = document.querySelector('.filterStatus');
 const completionModal = document.getElementById('completionModal');
 const completionForm = document.getElementById('completionForm');
 const modalGameId = document.getElementById('modalGameId');
@@ -95,8 +91,10 @@ function closeCompletionModal() {
     pendingCompletionForm = null;
 }
 
-formStatus.forEach(function(form) {
-    form.addEventListener('submit', function(event) {
+// Delegação no document: continua funcionando depois que a lista é trocada pelo filtro (library-filters.js)
+document.addEventListener('submit', function(event) {
+        const form = event.target.closest('.formStatus');
+        if (!form) return;
         event.preventDefault();
 
         const dados = new FormData(form);
@@ -138,7 +136,6 @@ formStatus.forEach(function(form) {
                 text: error.message
             });
         });
-    });
 });
 
 if (completionForm) {
@@ -200,8 +197,9 @@ if (completionModal) {
     });
 }
 
-ratingForm.forEach(function(form) {
-    form.addEventListener('change', function(event) {
+document.addEventListener('change', function(event) {
+        const form = event.target.closest('.ratingForm');
+        if (!form) return;
         event.preventDefault();
 
         const dados = new FormData(form);
@@ -250,39 +248,16 @@ ratingForm.forEach(function(form) {
                 text: error.message
             });
         });
-    });
 });
 
-if (filterStatus) {
-    // Antes filtrava só os cards já carregados na tela. Com paginação real
-    // no servidor, isso teria que valer pra biblioteca inteira — então agora
-    // o select manda a página recarregar com o filtro aplicado de verdade.
-    filterStatus.addEventListener('change', function() {
-        filterStatus.form.submit();
-    });
-}
+// Busca, filtro de status e ordenação ficam no library-filters.js (sem recarregar a página)
 
-if (searchInput) {
-    // Mesmo motivo do filtro de status: filtrar só o DOM local escondia
-    // resultados que estavam em outras páginas. Aqui a busca dispara um
-    // reload de verdade, com um pequeno atraso pra não recarregar a cada
-    // tecla digitada.
-    let searchDebounceTimer = null;
-    searchInput.addEventListener('input', function() {
-        clearTimeout(searchDebounceTimer);
-        searchDebounceTimer = setTimeout(function() {
-            searchInput.form.submit();
-        }, 500);
-    });
-}
-
-const platinumButtons = document.querySelectorAll('.platinum-btn');
 const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
 const csrfToken = csrfTokenMeta ? csrfTokenMeta.content : '';
 
-platinumButtons.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-        if (btn.disabled) return;
+document.addEventListener('click', function(event) {
+        const btn = event.target.closest('.platinum-btn');
+        if (!btn || btn.disabled) return;
 
         const gameId = btn.dataset.gameId;
         const dados = new FormData();
@@ -320,17 +295,16 @@ platinumButtons.forEach(function(btn) {
                 text: error.message
             });
         });
-    });
 });
 
 // Celular: escolher no seletor envia o mesmo formulário dos botões (mesmo fluxo, inclusive
 // a janela de data de conclusão quando a escolha é "Zerado")
-document.querySelectorAll('.statusSelect').forEach(function (sel) {
-    sel.addEventListener('change', function () {
+document.addEventListener('change', function (event) {
+        const sel = event.target.closest('.statusSelect');
+        if (!sel) return;
         const card = sel.closest('.gameItem');
         const btn = card && card.querySelector('.status-btn[data-status-btn="' + sel.value + '"]');
         const form = btn && btn.closest('form');
         if (!form) return;
         if (form.requestSubmit) form.requestSubmit(btn); else btn.click();
-    });
 });

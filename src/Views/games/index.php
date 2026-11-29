@@ -36,12 +36,13 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
             <h2 class="text-2xl font-black text-white uppercase tracking-tight border-l-4 border-violet-500 pl-3">
                 Minha Biblioteca
-                <?php if (!empty($userGames) || !empty($search_query) || !empty($filter_status) || !empty($filter_tag)): ?>
+                <span id="libCount"><?php if (!empty($userGames) || !empty($search_query) || !empty($filter_status) || !empty($filter_tag)): ?>
                     <span class="text-zinc-500 text-base font-bold normal-case">(<?php echo (int) ($total_games ?? 0); ?> <?php echo ($total_games ?? 0) === 1 ? 'jogo' : 'jogos'; ?>)</span>
-                <?php endif; ?>
+                <?php endif; ?></span>
             </h2>
         </div>
 
+        <div id="libTags">
         <?php if (!empty($filter_tag)): ?>
             <div class="mgl-tag-filter">
                 <span><em>Filtrando por</em> <b>#<?php echo htmlspecialchars($filter_tag ?? ''); ?></b></span>
@@ -76,6 +77,8 @@
             </div>
         <?php endif; ?>
 
+        </div>
+
         <div class="bg-zinc-900 p-3 sm:p-4 border-2 border-zinc-800 mb-8 flex flex-col md:flex-row gap-3 items-center">
             <form id="searchForm" action="index.php" method="GET" class="flex-1 w-full flex gap-2">
                 <input type="hidden" name="action" value="home">
@@ -100,13 +103,13 @@
                 <?php if (!empty($search_query)): ?>
                     <input type="hidden" name="search" value="<?php echo htmlspecialchars($search_query ?? ''); ?>">
                 <?php endif; ?>
-                <select name="filter_status" data-custom-select class="filterStatus w-full bg-zinc-950 border-2 border-zinc-800 text-white text-sm font-bold uppercase tracking-wide h-10 px-4 focus:outline-none focus:border-violet-500 cursor-pointer appearance-none">
+                <select name="filter_status" id="libraryStatus" data-custom-select class="filterStatus w-full bg-zinc-950 border-2 border-zinc-800 text-white text-sm font-bold uppercase tracking-wide h-10 px-4 focus:outline-none focus:border-violet-500 cursor-pointer appearance-none">
                     <option value="">Todos os status</option>
                     <?php foreach (array_keys(mgl_statuses()) as $statusName): ?>
                         <option value="<?php echo htmlspecialchars($statusName); ?>" <?php if (!empty($filter_status) && $filter_status == $statusName) echo 'selected'; ?>><?php echo htmlspecialchars($statusName); ?></option>
                     <?php endforeach; ?>
                 </select>
-                <select name="sort" data-custom-select onchange="this.form.submit()" aria-label="Ordenar biblioteca" class="mt-3 md:mt-0 md:ml-2 w-full bg-zinc-950 border-2 border-zinc-800 text-white text-sm font-bold uppercase tracking-wide h-10 px-4 focus:outline-none focus:border-violet-500 cursor-pointer appearance-none">
+                <select name="sort" id="librarySort" data-custom-select aria-label="Ordenar biblioteca" class="mt-3 md:mt-0 md:ml-2 w-full bg-zinc-950 border-2 border-zinc-800 text-white text-sm font-bold uppercase tracking-wide h-10 px-4 focus:outline-none focus:border-violet-500 cursor-pointer appearance-none">
                     <?php foreach (\Victi\MyGameLibrary\Models\Game::LIBRARY_SORT_LABELS as $sortKey => $sortLabel): ?>
                         <option value="<?php echo $sortKey; ?>" <?php echo $sort === $sortKey ? 'selected' : ''; ?>><?php echo htmlspecialchars($sortLabel); ?></option>
                     <?php endforeach; ?>
@@ -114,6 +117,7 @@
             </form>
         </div>
 
+        <div id="libResults">
         <?php if (!empty($userGames) && count($userGames) > 0): ?>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-6">
                 
@@ -275,6 +279,7 @@
                 <a href='index.php?action=search' class="btn btn-primary">Encontrar meu primeiro jogo</a>
             </div>
         <?php endif; ?>
+        </div>
 
     </main>
 
@@ -314,6 +319,7 @@
     <link rel="stylesheet" href="<?php echo mgl_asset('assets/css/form-fields.css'); ?>">
     <script src="<?php echo mgl_asset('assets/js/form-fields.js'); ?>"></script>
     <script src="<?php echo mgl_asset('assets/js/status.js'); ?>"></script>
+    <script src="<?php echo mgl_asset('assets/js/library-filters.js'); ?>"></script>
     <script src="<?php echo mgl_asset('assets/js/notifications.js'); ?>"></script>
 <?php require __DIR__ . '/../partials/igdb_credit.php'; ?>
 </body>

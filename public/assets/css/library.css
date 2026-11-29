@@ -79,3 +79,12 @@
 .gameItem .status-btn.is-active[data-status-btn="Jogando"] { box-shadow: inset 0 -3px 0 #1e3a8a; }
 .gameItem .status-btn.is-active[data-status-btn="Zerado"] { box-shadow: inset 0 -3px 0 #065f46; }
 .gameItem .status-btn.is-active[data-status-btn="Dropado"] { box-shadow: inset 0 -3px 0 #92400e; }
+
+/* Lista sendo atualizada pelo filtro (library-filters.js) */
+#libResults {
+  transition: opacity 0.15s;
+}
+#libResults.is-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
