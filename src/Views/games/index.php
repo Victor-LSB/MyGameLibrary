@@ -12,7 +12,7 @@
     $sort = $sort ?? 'recent';
     // Mantém a ordenação escolhida nos links de tag/limpar (só quando não é a padrão)
     $keepSort = $sort !== 'recent' ? '&sort=' . urlencode($sort) : '';
-    $extraStyles = array_merge($extraStyles ?? [], ['assets/css/tags.css']);
+    $extraStyles = array_merge($extraStyles ?? [], ['assets/css/tags.css', 'assets/css/library.css']);
 ?>
 <?php require_once __DIR__ . '/../header.php'; ?>
 <body class="bg-zinc-950 text-zinc-200 font-sans min-h-screen selection:bg-violet-600 selection:text-white">

@@ -63,13 +63,9 @@
             ? '<button type="button" class="top5-remove absolute top-1 right-1 w-6 h-6 rounded-sm bg-black/70 hover:bg-red-700 text-white text-xs font-black leading-none z-10" data-remove="' + i + '" aria-label="Remover ' + esc(game.title) + ' do Top 5">✕</button>'
             : '';
         const border = i === 0 ? 'border-amber-500/70' : 'border-zinc-800';
-        const plat = game.platinum
-            ? '<span class="plat-badge plat-badge--left" title="Platinado"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v2h2a1 1 0 0 1 1 1v1a5 5 0 0 1-4.53 4.98A6.02 6.02 0 0 1 13 15.9V18h2a1 1 0 1 1 0 2H9a1 1 0 1 1 0-2h2v-2.1a6.02 6.02 0 0 1-3.47-3.92A5 5 0 0 1 3 7V6a1 1 0 0 1 1-1h2V3Zm-2 4v0a3 3 0 0 0 2.4 2.94A9 9 0 0 1 6 7V6H4v1Zm14 0V6h-2v1a9 9 0 0 1-.4 2.94A3 3 0 0 0 18 7Z"/></svg><span class="sr-only">Platinado</span></span>'
-            : '';
         return '<div class="top5-card relative w-full h-full bg-zinc-900 border-2 ' + border + ' rounded-sm overflow-hidden shadow-xl ' + (editable ? 'cursor-grab active:cursor-grabbing' : '') + '" data-game-id="' + game.id + '">'
             + '<a href="' + href + '" draggable="false" class="block w-full h-full" title="' + esc(game.title) + '">' + cover + '</a>'
             + remove
-            + plat
             + '<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent px-2 pt-6 pb-1.5 pointer-events-none">'
             + '<p class="text-[11px] sm:text-xs font-bold text-white line-clamp-2 leading-tight">' + esc(game.title) + '</p></div>'
             + '</div>';
@@ -290,7 +286,7 @@
         const old = slots.findIndex((s) => s && s.id === game.id);
         if (old === pos) { setTimeout(render, 0); return; }
         if (old >= 0) slots[old] = null;
-        slots[pos] = { id: game.id, title: game.title, cover: game.cover, platinum: !!game.platinum };
+        slots[pos] = { id: game.id, title: game.title, cover: game.cover };
         setTimeout(render, 0);
         persist();
     }
@@ -302,7 +298,7 @@
         if (!card) return null;
         const id = parseInt(card.dataset.gameId, 10);
         if (!id) return null;
-        return { id, title: card.dataset.gameTitle || '', cover: card.dataset.gameCover || null, platinum: card.dataset.gamePlatinum === '1' };
+        return { id, title: card.dataset.gameTitle || '', cover: card.dataset.gameCover || null };
     }
 
     let librarySortable = null;

@@ -607,10 +607,9 @@ class Game {
     public function getTopGames($user_id) {
         $slots = array_fill(0, self::TOP_GAMES_SIZE, null);
 
-        $stmt = $this->conn->prepare("SELECT t.position, g.id, g.title, g.cover_image, ug.platinum_at
+        $stmt = $this->conn->prepare("SELECT t.position, g.id, g.title, g.cover_image
             FROM user_top_games t
             JOIN games g ON g.id = t.game_id
-            LEFT JOIN user_games ug ON ug.user_id = t.user_id AND ug.game_id = t.game_id
             WHERE t.user_id = ?
             ORDER BY t.position ASC");
         $stmt->execute([$user_id]);
@@ -624,7 +623,6 @@ class Game {
                 'id'    => (int) $row['id'],
                 'title' => $row['title'],
                 'cover' => $this->normalizeCover($row['cover_image']),
-                'platinum' => !empty($row['platinum_at']),
             ];
         }
 

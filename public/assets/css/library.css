@@ -1,0 +1,6 @@
+/* Biblioteca (games/index.php) */
+
+/* Troféu de platina marcado: mesma base escura "afundada" dos botões selecionados */
+.platinum-btn[data-platinum="1"] {
+  box-shadow: inset 0 -3px 0 #b45309;
+}

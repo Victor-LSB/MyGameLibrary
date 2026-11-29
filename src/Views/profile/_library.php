@@ -59,8 +59,7 @@
                  data-top5-game
                  data-game-id="<?php echo (int) $game['id']; ?>"
                  data-game-title="<?php echo htmlspecialchars($game['title'], ENT_QUOTES); ?>"
-                 data-game-cover="<?php echo htmlspecialchars($game['cover_image'] ?? '', ENT_QUOTES); ?>"
-                 data-game-platinum="<?php echo !empty($game['platinum_at']) ? '1' : '0'; ?>">
+                 data-game-cover="<?php echo htmlspecialchars($game['cover_image'] ?? '', ENT_QUOTES); ?>">
                 <!-- AQUI ESTÁ A CORREÇÃO: O link agora carrega o ID do jogo e o nome de usuário dono do perfil (&u=...) -->
                 <a href="index.php?action=details&id=<?php echo $game['id']; ?>&u=<?php echo urlencode($profileUser['username']); ?>" class="block aspect-[3/4] bg-zinc-950 border-b-2 border-zinc-800 overflow-hidden relative">
                     <?php if (!empty($game['cover_image'])): ?>
@@ -69,11 +68,12 @@
                         <div class="w-full h-full flex items-center justify-center text-zinc-700 font-bold uppercase text-xs sm:text-base text-center p-2"><?php echo htmlspecialchars($game['title']); ?></div>
                     <?php endif; ?>
 
-                    <div class="absolute top-2 left-2 bg-zinc-900/90 backdrop-blur-sm text-white text-[10px] font-black uppercase tracking-wider px-2 py-1 border border-zinc-700 rounded-sm">
-                        <?php echo htmlspecialchars($game['status'] ?? ''); ?>
-                    </div>
                     <?php if (!empty($game['platinum_at'])): ?>
-                        <span class="plat-badge" title="Platinado"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v2h2a1 1 0 0 1 1 1v1a5 5 0 0 1-4.53 4.98A6.02 6.02 0 0 1 13 15.9V18h2a1 1 0 1 1 0 2H9a1 1 0 1 1 0-2h2v-2.1a6.02 6.02 0 0 1-3.47-3.92A5 5 0 0 1 3 7V6a1 1 0 0 1 1-1h2V3Zm-2 4v0a3 3 0 0 0 2.4 2.94A9 9 0 0 1 6 7V6H4v1Zm14 0V6h-2v1a9 9 0 0 1-.4 2.94A3 3 0 0 0 18 7Z"/></svg><span class="sr-only">Platinado</span></span>
+                        <div class="status-tag status-tag--plat absolute top-2 left-2">Platinado</div>
+                    <?php else: ?>
+                        <div class="absolute top-2 left-2 bg-zinc-900/90 backdrop-blur-sm text-white text-[10px] font-black uppercase tracking-wider px-2 py-1 border border-zinc-700 rounded-sm">
+                            <?php echo htmlspecialchars($game['status'] ?? ''); ?>
+                        </div>
                     <?php endif; ?>
                 </a>
                 <div class="p-3">
