@@ -1131,3 +1131,34 @@ html.fmodal-open {
   font-size: 0.75rem;
   color: #a1a1aa;
 }
+
+/* Aviso de atividades novas no feed (feed-live.js) */
+.feed-new {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0.75rem 0 1rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid #7c3aed;
+  border-radius: 2px;
+  background: #7c3aed;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.8);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.feed-new[hidden] { display: none; }
+.feed-new:hover { background: #6d28d9; border-color: #6d28d9; }
+.feed-new:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+.feed-new svg { width: 0.9rem; height: 0.9rem; }
+.feed-new.is-loading { opacity: 0.7; cursor: progress; }

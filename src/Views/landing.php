@@ -9,7 +9,7 @@ require_once __DIR__ . '/header.php';
 
     <header class="border-b border-zinc-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
-            <a href="index.php" class="text-lg sm:text-xl font-black text-white tracking-tighter uppercase">MyGameLibrary</a>
+            <a href="index.php" class="shrink-0" aria-label="MyGameLibrary, início"><img src="assets/icon/logo-horizontal.svg" alt="MyGameLibrary" width="109" height="40" style="height:40px;width:auto;display:block"></a>
             <nav class="flex items-center gap-3 sm:gap-5 shrink-0">
                 <a href="index.php?action=login" class="text-sm font-bold text-zinc-300 hover:text-white transition-colors">Entrar</a>
                 <a href="index.php?action=register" class="btn btn-primary px-3 sm:px-4">Criar conta</a>
@@ -144,7 +144,7 @@ require_once __DIR__ . '/header.php';
 
     <footer class="border-t border-zinc-800">
         <div class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-sm text-zinc-500">
-            <span>MyGameLibrary</span>
+            <span class="flex items-center gap-2"><img src="assets/icon/logo-icon.svg" alt="" width="20" height="20" style="width:20px;height:20px">MyGameLibrary</span>
             <a href="index.php?action=login" class="hover:text-white transition-colors">Entrar</a>
         </div>
     </footer>

@@ -41,6 +41,8 @@ class FeedController {
         $feedGroups = Activity::groupFeed($activities);
         $feedHasMore = count($activities) >= $feedLimit && $feedLimit < 600;
         $feedNextLimit = $feedLimit + $feedStep;
+        // Marca até onde esta página está atualizada; o feed-live.js compara com o servidor
+        $feedLatestId = $this->activityModel->getLatestFeedId($userId);
 
         require_once __DIR__ . '/FollowController.php';
         $followController = new FollowController();
@@ -62,6 +64,27 @@ class FeedController {
     /**
      * Curte/descurte uma atividade do feed via AJAX.
      */
+    /**
+     * Usado pelo feed aberto para saber se chegou atividade nova (consulta leve, sem montar o feed).
+     */
+    public function latest() {
+        $this->startSession();
+        header('Content-Type: application/json');
+        header('Cache-Control: no-store');
+
+        if (!isset($_SESSION['user_id'])) {
+            http_response_code(401);
+            echo json_encode(['success' => false]);
+            return;
+        }
+
+        $userId = (int) $_SESSION['user_id'];
+        // Libera a sessão logo: a consulta é só leitura e não deve travar outras abas
+        session_write_close();
+
+        echo json_encode(['success' => true, 'latest' => $this->activityModel->getLatestFeedId($userId)]);
+    }
+
     public function toggleLike() {
         $this->startSession();
         header('Content-Type: application/json');

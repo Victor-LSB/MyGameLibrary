@@ -93,6 +93,7 @@ $routes = [
     'top_games_library' => [TopGamesController::class, 'library'],
     'top_games_save' => [TopGamesController::class, 'save'],
     'feed'           => [FeedController::class, 'index'],
+    'feed_latest'    => [FeedController::class, 'latest'],
     'activity_toggle_like' => [FeedController::class, 'toggleLike'],
     'verify_email'   => [AuthController::class, 'verifyEmail'],
     'resend_verification' => [AuthController::class, 'resendVerification'],

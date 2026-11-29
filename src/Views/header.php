@@ -17,7 +17,7 @@
             $ogImageUrl = $ogBase !== '' ? $ogBase . '/' . ltrim($ogImageUrl, './') : null;
         }
         if (!$ogImageUrl && $ogBase !== '') {
-            $ogImageUrl = $ogBase . '/assets/icon/icong.png';
+            $ogImageUrl = $ogBase . '/assets/icon/og-image.png';
         }
         $ogImageUrl = $ogImageUrl ? preg_replace('#^http://(?!localhost|127\.)#i', 'https://', $ogImageUrl) : null;
     ?>
@@ -38,7 +38,9 @@
     <?php foreach (($extraStyles ?? []) as $extraCss): ?>
     <link rel="stylesheet" href="<?php echo mgl_asset($extraCss); ?>">
     <?php endforeach; ?>
-    <link rel="icon" type="image/png" href="assets/icon/icong.png?v=1">
+    <link rel="icon" type="image/svg+xml" href="assets/icon/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png?v=2">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-30Z4M9S4PC"></script>
     <script>

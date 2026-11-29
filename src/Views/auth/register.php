@@ -4,7 +4,7 @@
     <!-- Top Header Minimalista -->
     <header class="bg-zinc-900 border-b-4 border-violet-600 shadow-md px-6 py-5">
         <div class="max-w-7xl mx-auto flex justify-center">
-            <h1 class="text-3xl font-black text-white tracking-tighter uppercase">MyGameLibrary</h1>
+            <h1 class="m-0"><img src="assets/icon/logo-horizontal.svg" alt="MyGameLibrary" width="131" height="48" style="height:48px;width:auto;display:block"></h1>
         </div>
     </header>
 

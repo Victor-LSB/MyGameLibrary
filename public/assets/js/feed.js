@@ -3,6 +3,8 @@
 (function () {
     'use strict';
 
+// Exposto para o feed-live.js chamar de novo depois de trocar o conteúdo do feed
+window.mglFeedInit = function () {
     const feedList = document.getElementById('feedList');
     if (!feedList) return;
 
@@ -77,4 +79,7 @@
     }
 
     chips.forEach((chip) => chip.addEventListener('click', () => applyFilter(chip.dataset.feedFilter)));
+};
+
+window.mglFeedInit();
 })();

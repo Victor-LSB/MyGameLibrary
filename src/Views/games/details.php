@@ -165,6 +165,13 @@
                         <span class="rv-lbl">Status</span>
                         <?php if ($isOwner): ?>
                         <div class="seg">
+                            <form class="detailStatusForm flex-1 flex" data-status="Quero jogar">
+                                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(\Victi\MyGameLibrary\Services\Csrf::token()); ?>">
+                                <input type="hidden" name="game_id" value="<?php echo htmlspecialchars($game_id ?? ''); ?>">
+                                <input type="hidden" name="rating" value="<?php echo htmlspecialchars($game['rating'] ?? ''); ?>">
+                                <input type="hidden" name="status" value="Quero jogar">
+                                <button type="submit" data-status-btn="Quero jogar" class="detail-status-btn status-btn seg-item w-full <?php echo $currentStatus === 'Quero jogar' ? 'is-active' : 'is-inactive'; ?>">Quero jogar</button>
+                            </form>
                             <form class="detailStatusForm flex-1 flex" data-status="Jogando">
                                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(\Victi\MyGameLibrary\Services\Csrf::token()); ?>">
                                 <input type="hidden" name="game_id" value="<?php echo htmlspecialchars($game_id ?? ''); ?>">

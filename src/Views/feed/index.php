@@ -52,7 +52,7 @@
                 </aside>
             <?php endif; ?>
 
-            <section aria-labelledby="feedTitle" class="feed-main">
+            <section aria-labelledby="feedTitle" class="feed-main" id="feedMain" data-latest-id="<?php echo (int) ($feedLatestId ?? 0); ?>">
                 <div class="feed-head">
                     <h1 id="feedTitle" class="feed-title">Feed</h1>
 
@@ -65,6 +65,11 @@
                         </div>
                     <?php endif; ?>
                 </div>
+
+                <button type="button" id="feedNewBtn" class="feed-new" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="square" d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    Novas atividades
+                </button>
 
                 <?php if (!empty($feedGroups)): ?>
                     <div id="feedList">
@@ -257,6 +262,7 @@
     <script src="<?php echo mgl_asset('assets/js/notifications.js'); ?>"></script>
     <script src="<?php echo mgl_asset('assets/js/friends.js'); ?>"></script>
     <script src="<?php echo mgl_asset('assets/js/feed.js'); ?>"></script>
+    <script src="<?php echo mgl_asset('assets/js/feed-live.js'); ?>"></script>
 <?php require __DIR__ . '/../partials/igdb_credit.php'; ?>
 </body>
 </html>

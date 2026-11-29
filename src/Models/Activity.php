@@ -85,6 +85,20 @@ class Activity {
     }
 
     /**
+     * Maior id de atividade que aparece no feed de $userId (quem ele segue + ele mesmo).
+     * Os ids só crescem, então um valor maior que o da página aberta = tem novidade.
+     */
+    public function getLatestFeedId($userId): int {
+        $stmt = $this->conn->prepare("
+            SELECT COALESCE(MAX(ua.id), 0) FROM user_activity ua
+            WHERE ua.user_id = ?
+               OR ua.user_id IN (SELECT following_id FROM user_follows WHERE follower_id = ?)
+        ");
+        $stmt->execute([$userId, $userId]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
      * Agrupa atividades repetidas para o feed não virar uma fileira de cards iguais:
      * mesmo usuário + mesmo tipo (e mesmo status) + mesmo dia viram um único item com vários jogos.
      * Análises nunca são agrupadas. A ordem segue a do item mais recente de cada grupo.

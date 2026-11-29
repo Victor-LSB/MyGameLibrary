@@ -28,7 +28,7 @@
 <header class="bg-zinc-900 border-b-4 border-violet-600 shadow-md py-3 lg:py-0 mb-8">
     <!-- Mesma largura e respiro lateral do conteúdo das páginas, para o logo alinhar com elas -->
     <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:h-16 flex flex-wrap lg:flex-nowrap justify-between items-center gap-3 lg:gap-4">
-        <a href="index.php?action=home" class="text-xl sm:text-2xl font-black text-white tracking-tighter uppercase hover:text-violet-400 transition-colors shrink-0">MyGameLibrary</a>
+        <a href="index.php?action=home" class="shrink-0 hover:opacity-80 transition-opacity" aria-label="MyGameLibrary, início"><img src="assets/icon/logo-horizontal.svg" alt="MyGameLibrary" width="109" height="40" style="height:40px;width:auto;display:block"></a>
 
         <?php if (isset($_SESSION['user_id'])): $me = mgl_current_user(); $meAvatar = mgl_avatar_url($me['avatar'] ?? null); $meName = ($me['display_name'] ?? '') ?: ($_SESSION['username'] ?? ''); ?>
             <!-- Celular/tablet: o menu fica recolhido atrás deste botão (o ponto violeta avisa notificação nova) -->
