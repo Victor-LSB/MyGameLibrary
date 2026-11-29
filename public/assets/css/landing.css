@@ -1,0 +1,12 @@
+/* Página inicial: mesma largura máxima do resto do site (max-w-screen-2xl),
+   com margem lateral maior em telas grandes para o conteúdo não encostar na borda. */
+.landing-wrap {
+  max-width: 1536px;
+}
+
+@media (min-width: 1024px) {
+  .landing-wrap {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}

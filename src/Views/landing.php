@@ -3,12 +3,13 @@ $pageTitle = 'MyGameLibrary — o diário da sua biblioteca de jogos';
 $metaDescription = 'Organize seu backlog, registre o que zerou, avalie seus jogos e acompanhe o que seus amigos estão jogando.';
 $demoGame = !empty($popularGames) ? $popularGames[0] : null;
 $demoTitle = $demoGame['title'] ?? 'Hollow Knight';
+$extraStyles = array_merge($extraStyles ?? [], ['assets/css/landing.css']);
 require_once __DIR__ . '/header.php';
 ?>
 <body class="bg-zinc-950 text-zinc-200 font-sans min-h-screen selection:bg-violet-600 selection:text-white">
 
     <header class="border-b border-zinc-800">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="landing-wrap mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
             <a href="index.php" class="shrink-0" aria-label="MyGameLibrary, início"><img src="assets/icon/logo-horizontal.svg" alt="MyGameLibrary" width="109" height="40" style="height:40px;width:auto;display:block"></a>
             <nav class="flex items-center gap-3 sm:gap-5 shrink-0">
                 <a href="index.php?action=login" class="text-sm font-bold text-zinc-300 hover:text-white transition-colors">Entrar</a>
@@ -19,7 +20,7 @@ require_once __DIR__ . '/header.php';
 
     <main>
         <!-- Hero -->
-        <section class="max-w-6xl mx-auto px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 grid lg:grid-cols-12 gap-12 items-center">
+        <section class="landing-wrap mx-auto px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 grid lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-7">
                 <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tighter leading-[1.05]">
                     Pare de perder o fio do que você jogou.
@@ -69,7 +70,7 @@ require_once __DIR__ . '/header.php';
 
         <?php if (!empty($popularGames) && count($popularGames) >= 3): ?>
         <!-- Capas: jogos mais registrados nas bibliotecas -->
-        <section class="max-w-6xl mx-auto px-6 pb-20">
+        <section class="landing-wrap mx-auto px-6 pb-20">
             <h2 class="text-sm font-bold text-zinc-500 mb-4">Os jogos que mais aparecem nas bibliotecas</h2>
             <ul class="grid grid-cols-3 sm:grid-cols-6 gap-3">
                 <?php foreach ($popularGames as $g): ?>
@@ -83,7 +84,7 @@ require_once __DIR__ . '/header.php';
 
         <!-- O que você faz -->
         <section class="border-t border-zinc-800 bg-zinc-900/40">
-            <div class="max-w-6xl mx-auto px-6 py-20 grid lg:grid-cols-12 gap-12">
+            <div class="landing-wrap mx-auto px-6 py-20 grid lg:grid-cols-12 gap-12">
                 <div class="lg:col-span-4">
                     <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tighter leading-tight lg:sticky lg:top-8">Tudo sobre cada jogo, num lugar só.</h2>
                 </div>
@@ -109,7 +110,7 @@ require_once __DIR__ . '/header.php';
         </section>
 
         <!-- Feed de exemplo -->
-        <section class="max-w-6xl mx-auto px-6 py-20 grid lg:grid-cols-12 gap-12 items-center">
+        <section class="landing-wrap mx-auto px-6 py-20 grid lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-5">
                 <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tighter leading-tight">Descubra o próximo jogo pelo que seus amigos zeram.</h2>
                 <p class="mt-5 text-zinc-400 leading-relaxed max-w-md">O feed mostra a atividade de quem você segue, com curtidas e comentários nas reviews.</p>
@@ -135,7 +136,7 @@ require_once __DIR__ . '/header.php';
 
         <!-- CTA final -->
         <section class="border-t-4 border-violet-600 bg-zinc-900">
-            <div class="max-w-6xl mx-auto px-6 py-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+            <div class="landing-wrap mx-auto px-6 py-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                 <h2 class="text-3xl font-black text-white tracking-tighter">Comece pelo backlog.</h2>
                 <a href="index.php?action=register" class="btn btn-primary btn-lg self-start sm:self-auto">Criar minha biblioteca</a>
             </div>
@@ -143,7 +144,7 @@ require_once __DIR__ . '/header.php';
     </main>
 
     <footer class="border-t border-zinc-800">
-        <div class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-sm text-zinc-500">
+        <div class="landing-wrap mx-auto px-6 py-6 flex items-center justify-between text-sm text-zinc-500">
             <span class="flex items-center gap-2"><img src="assets/icon/logo-icon.svg" alt="" width="20" height="20" style="width:20px;height:20px">MyGameLibrary</span>
             <a href="index.php?action=login" class="hover:text-white transition-colors">Entrar</a>
         </div>
